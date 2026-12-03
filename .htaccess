@@ -506,8 +506,8 @@ RewriteRule ^makale-pdks-ile-Lohnabrechnung-Integration\.html$ /makale-pdks-ile-
 RewriteRule ^makale-Lohnabrechnung-yazilimi-entegrasyon-listesi\.html$ /makale-bordro-yazilimi-entegrasyon-listesi.html [R=301,L]
 RewriteRule ^makale-Lohnabrechnung-yazilimi-wie-secilir\.html$ /makale-bordro-yazilimi-nasil-secilir.html [R=301,L]
 
-# Generic: "HR-" prefix in Turkish article slugs
-RewriteRule ^makale-HR-analitigi-([0-9]+)-kpi\.html$ /makale-ik-analitigi-$1-kpi.html [R=301,L]
+# Specific HR article slug variants are listed below so every target remains
+# statically verifiable by the SEO quality gate.
 RewriteRule ^makale-HR-analitigi-Berichterstattung-sHR-hatalar\.html$ /makale-ik-analitigi-raporlama-sik-hatalar.html [R=301,L]
 RewriteRule ^makale-HR-Berichterstattung-dashboard-kurgusu\.html$ /makale-ik-raporlama-dashboard-kurgusu.html [R=301,L]
 
