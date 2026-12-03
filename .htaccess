@@ -472,6 +472,10 @@ RewriteRule ^ar/mqal-thyzt-khwaryzmyat-al-twzyf\.html$ /ar/mqal-thyzt-khwaryzmya
   <FilesMatch "\.(html|md|txt)$">
     Header add Link '</llms.txt>; rel="describedby"; type="text/markdown"'
   </FilesMatch>
+  # Markdown ve şablon CSV kaynakları AI/indirme içindir; web arama sonucu değildir.
+  <FilesMatch "\.(md|csv)$">
+    Header always set X-Robots-Tag "noindex, nofollow"
+  </FilesMatch>
   <FilesMatch "llms-full\.txt$">
     Header add Link '</llms.txt>; rel="describedby"; type="text/markdown"'
   </FilesMatch>
