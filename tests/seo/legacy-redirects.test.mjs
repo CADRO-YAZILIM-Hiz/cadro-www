@@ -17,6 +17,7 @@ for (const [server, readRedirects] of [['Apache', readLegacyRedirects], ['nginx'
   test(`${server}: every GSC legacy URL has a safe redirect to an existing local HTML target`, () => {
     const expectedSources = [
       '/ik-yazilimi/index.html',
+      '/kidem-tazminati-Berechnenma.html',
       '/ar/mqal-mshrat-ada-msar-twzyf.html',
       '/de/makale-ik-roi-Calculatema-formulu.html',
       '/ar/makale-ik-roi-Calculatema-ornek-senaryolar.html',

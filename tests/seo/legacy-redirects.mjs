@@ -21,6 +21,7 @@ export function legacyRedirectBlock(server) {
 // These indicate old page identities, not new families of public URLs.
 export const extraLegacyRedirects = {
   '/ik-yazilimi/index.html': '/ik-yazilimi.html',
+  '/kidem-tazminati-Berechnenma.html': '/kidem-tazminati-hesaplama.html',
   '/Artikel-2026-sgk-tavan-taban.html': '/makale-2026-sgk-tavan-taban.html',
   '/Artikel-Digital-ozluk-donusu-suresi.html': '/makale-dijital-ozluk-donusu-suresi.html',
   '/Artikel-HR-Digital-donusum-2026.html': '/makale-ik-dijital-donusum-2026.html',
