@@ -16,6 +16,7 @@ test('Generated GSC block stays unique when maintenance is repeated', () => {
 for (const [server, readRedirects] of [['Apache', readLegacyRedirects], ['nginx', readNginxRedirects]]) {
   test(`${server}: every GSC legacy URL has a safe redirect to an existing local HTML target`, () => {
     const expectedSources = [
+      '/ik-yazilimi/index.html',
       '/ar/mqal-mshrat-ada-msar-twzyf.html',
       '/de/makale-ik-roi-Calculatema-formulu.html',
       '/ar/makale-ik-roi-Calculatema-ornek-senaryolar.html',

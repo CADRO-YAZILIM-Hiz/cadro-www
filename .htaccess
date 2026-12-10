@@ -578,6 +578,9 @@ RewriteRule ^de/ueber-uns\.html$ /de/about.html [R=301,L]
 RewriteRule ^en/about-us\.html$ /en/about.html [R=301,L]
 RewriteRule ^ar/hwl-na\.html$ /ar/about.html [R=301,L]
 
+# GSC 404 drilldown: directory index URL points to the published sector hub.
+RewriteRule ^ik-yazilimi/index\.html$ /ik-yazilimi.html [R=301,L]
+
 # Arabic "al-" ligature fix (missing alif)
 RewriteRule ^ar/mqal-mshrat-ada-msar-twzyf\.html$ /ar/mqal-mshrat-ada-msar-altwzyf.html [R=301,L]
 RewriteRule ^ar/mqal-thyzt-khwaryzmyat-al-twzyf\.html$ /ar/mqal-thyzt-khwaryzmyat-altwzyf.html [R=301,L]
