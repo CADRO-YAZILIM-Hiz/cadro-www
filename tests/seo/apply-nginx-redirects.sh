@@ -19,21 +19,35 @@ cp -a "$site_config" "$site_backup"
 cp /var/www/html/nginx-rewrites.conf "$candidate"
 python3 - "$site_config" "$site_candidate" <<'PY'
 import pathlib
+import re
 import sys
 
 source = pathlib.Path(sys.argv[1])
 target = pathlib.Path(sys.argv[2])
 text = source.read_text()
-old = 'script-src \'self\' \'unsafe-inline\';'
-new = "script-src 'self' 'unsafe-inline' https://www.clarity.ms https://scripts.clarity.ms;"
-if old not in text:
-    raise SystemExit('Expected CSP script-src directive was not found')
-text = text.replace(old, new, 1)
-old_connect = "connect-src 'self';"
-new_connect = "connect-src 'self' https://www.clarity.ms https://*.clarity.ms;"
-if old_connect not in text:
-    raise SystemExit('Expected CSP connect-src directive was not found')
-text = text.replace(old_connect, new_connect, 1)
+
+def extend_csp_directive(text, directive, sources):
+  pattern = re.compile(rf"({directive}\s+[^;\"']*(?:'[^']*'[^;\"']*)*)(;)")
+  match = pattern.search(text)
+  if not match:
+    raise SystemExit(f'Expected CSP {directive} directive was not found')
+  current = match.group(1)
+  additions = [source for source in sources if source not in current]
+  if not additions:
+    return text
+  replacement = f"{current} {' '.join(additions)}{match.group(2)}"
+  return text[:match.start()] + replacement + text[match.end():]
+
+text = extend_csp_directive(
+  text,
+  'script-src',
+  ["https://www.clarity.ms", "https://scripts.clarity.ms"],
+)
+text = extend_csp_directive(
+  text,
+  'connect-src',
+  ["https://www.clarity.ms", "https://*.clarity.ms"],
+)
 target.write_text(text)
 PY
 restore() {
