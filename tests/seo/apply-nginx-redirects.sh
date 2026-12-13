@@ -46,7 +46,7 @@ text = extend_csp_directive(
 text = extend_csp_directive(
   text,
   'connect-src',
-  ["https://www.clarity.ms", "https://*.clarity.ms"],
+  ["https://api.cadro.io", "https://www.clarity.ms", "https://*.clarity.ms"],
 )
 target.write_text(text)
 PY
