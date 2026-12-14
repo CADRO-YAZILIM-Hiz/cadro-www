@@ -1,8 +1,10 @@
-const CACHE = 'cadro-v3';
+const CACHE = 'cadro-v4';
 const STATIC_ASSETS = [
   '/styles.min.css',
   '/app.min.js',
   '/site-config.min.js',
+  '/sales-chat.js',
+  '/sales-chat.css',
   '/payroll-cost-calculator.js',
   '/severance_calculator.js',
   '/hr-roi-calculator.js'

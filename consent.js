@@ -31,6 +31,15 @@
     document.head.appendChild(script);
   }
 
+  function loadSalesChat() {
+    if (window.__cadroSalesChatLoaded) return;
+    window.__cadroSalesChatLoaded = true;
+    var script = document.createElement('script');
+    script.defer = true;
+    script.src = prefix + 'sales-chat.js';
+    document.head.appendChild(script);
+  }
+
   function applyConsent(value) {
     if (value) {
       loadClarity();
@@ -63,6 +72,7 @@
     document.body.appendChild(button);
   }
 
+  loadSalesChat();
   var saved = localStorage.getItem(key);
   if (saved === 'accepted') applyConsent(true);
   else if (saved === 'rejected') renderSettings();

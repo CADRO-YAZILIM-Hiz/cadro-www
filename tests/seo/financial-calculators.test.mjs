@@ -86,7 +86,7 @@ test('Service worker static cache references only packaged local assets', () => 
   const html = fs.readFileSync(path.join(root, 'service-worker.js'), 'utf8');
   const match = html.match(/^const CACHE = '([^']+)';\s*const STATIC_ASSETS = \[([\s\S]*?)\];/m);
   assert.ok(match);
-  assert.equal(match[1], 'cadro-v3');
+  assert.equal(match[1], 'cadro-v4');
   assert.doesNotMatch(match[2], /components\.min\.js/);
   for (const asset of vm.runInNewContext(`[${match[2]}]`)) assert.ok(fs.existsSync(path.join(root, asset.slice(1))), `Missing static asset: ${asset}`);
 });
