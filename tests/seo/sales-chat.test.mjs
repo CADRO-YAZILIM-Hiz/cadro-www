@@ -8,6 +8,7 @@ const widget = fs.readFileSync(path.join(root, 'sales-chat.js'), 'utf8');
 const stylesheet = fs.readFileSync(path.join(root, 'sales-chat.css'), 'utf8');
 const serviceWorker = fs.readFileSync(path.join(root, 'service-worker.js'), 'utf8');
 const consent = fs.readFileSync(path.join(root, 'consent.js'), 'utf8');
+const demoPage = fs.readFileSync(path.join(root, 'demo.html'), 'utf8');
 
 const htmlFiles = [];
 function collectHtml(directory) {
@@ -50,6 +51,17 @@ test('widget uses demo CTA and privacy link instead of collecting contact fields
   assert.match(widget, /demo\.html/);
   assert.match(widget, /privacy\.html/);
   assert.doesNotMatch(widget, /name=["'](?:email|phone)|type=["'](?:email|tel)/);
+});
+
+test('demo form preserves sales-chat source attribution in source_page', () => {
+  assert.match(demoPage, /data\.source_page\s*=\s*location\.pathname\s*\+\s*\(source\s*\?/);
+  assert.match(demoPage, /searchParams\.get\(['"]source['"]\)/);
+  assert.match(demoPage, /demo-attribution/);
+});
+
+test('demo form sends a stable idempotency key for retry-safe submission', () => {
+  assert.match(demoPage, /sessionStorage\.getItem\(['"]cadro_demo_idempotency_key['"]\)/);
+  assert.match(demoPage, /data\.idempotency_key\s*=\s*idempotencyKey/);
 });
 
 test('widget stylesheet defines an accessible mobile dialog', () => {
