@@ -60,7 +60,9 @@ test('demo form preserves sales-chat source attribution in source_page', () => {
 });
 
 test('demo form sends a stable idempotency key for retry-safe submission', () => {
+  assert.match(demoPage, /function getDemoIdempotencyKey\(\)/);
   assert.match(demoPage, /sessionStorage\.getItem\(['"]cadro_demo_idempotency_key['"]\)/);
+  assert.match(demoPage, /sessionStorage\.removeItem\(['"]cadro_demo_idempotency_key['"]\)/);
   assert.match(demoPage, /data\.idempotency_key\s*=\s*idempotencyKey/);
 });
 
