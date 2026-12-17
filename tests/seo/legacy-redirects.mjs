@@ -106,6 +106,7 @@ export const extraLegacyRedirects = {
   '/en/ik-roi-Calculatema.html': '/en/hr-roi-calculator.html',
   '/en/ik-roi-Berechnenma.html': '/en/hr-roi-calculator.html',
   '/en/makale-yonetici-ai-adaptasyon-2026.html': '/en/article-manager-ai-adaptation-2026.html',
+  '/en/makale-ik-roi-Calculatema-formulu.html': '/en/article-hr-roi-calculation-formula.html',
   '/en/makale-ik-roi-Calculatema-ornek-senaryolar.html': '/en/article-hr-roi-calculation-scenarios.html',
   '/en/makale-prediktif-ik-sadakat-2026.html': '/en/article-predictive-hr-loyalty-2026.html',
   '/en/makale-ik-yazilimi-2026-trendler.html': '/en/article-hr-software-2026-trends.html',

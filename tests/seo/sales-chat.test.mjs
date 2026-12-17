@@ -71,6 +71,16 @@ test('widget stylesheet defines an accessible mobile dialog', () => {
   assert.match(stylesheet, /@media\s*\(max-width:\s*640px\)/);
 });
 
+test('idle chat collapses to a compact launcher and resets its timer on activity', () => {
+  assert.match(widget, /root\.className = 'sales-chat is-collapsed'/);
+  assert.match(widget, /function scheduleIdleCollapse\(\)/);
+  assert.match(widget, /closeChat\(dialog\.contains\(document\.activeElement\)\)/);
+  assert.match(widget, /root\.addEventListener\('pointerdown', scheduleIdleCollapse\)/);
+  assert.match(widget, /root\.addEventListener\('input', scheduleIdleCollapse\)/);
+  assert.match(stylesheet, /\.sales-chat-launcher::before/);
+  assert.match(stylesheet, /\.sales-chat-dialog\[hidden\]\s*\{\s*display:\s*none/);
+});
+
 test('service worker caches widget assets but never chat POST responses', () => {
   assert.match(serviceWorker, /['"]\/sales-chat\.js['"]/);
   assert.match(serviceWorker, /['"]\/sales-chat\.css['"]/);

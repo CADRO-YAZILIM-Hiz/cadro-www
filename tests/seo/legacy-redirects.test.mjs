@@ -19,6 +19,7 @@ for (const [server, readRedirects] of [['Apache', readLegacyRedirects], ['nginx'
       '/ik-yazilimi/index.html',
       '/kidem-tazminati-Berechnenma.html',
       '/ar/mqal-mshrat-ada-msar-twzyf.html',
+      '/en/makale-ik-roi-Calculatema-formulu.html',
       '/de/makale-ik-roi-Calculatema-formulu.html',
       '/ar/makale-ik-roi-Calculatema-ornek-senaryolar.html',
       '/en/makale-ik-roi-Calculatema-ornek-senaryolar.html',
@@ -38,6 +39,16 @@ for (const [server, readRedirects] of [['Apache', readLegacyRedirects], ['nginx'
     }
   });
 }
+
+test('Nginx redirects extensionless GSC URLs to their canonical HTML pages', () => {
+  const nginx = fs.readFileSync(`${root}/nginx-rewrites.conf`, 'utf8');
+  const rules = [
+    'rewrite ^/en/makale-ik-roi-Calculatema-formulu\\\\.html$ /en/article-hr-roi-calculation-formula.html permanent;',
+    'rewrite ^/makale-ucret-adaleti-ve-analitik$ /makale-ucret-adaleti-ve-analitik.html permanent;',
+    'rewrite ^/vaka-calismasi-uretim-devi$ /vaka-calismasi-uretim-devi.html permanent;',
+  ];
+  for (const rule of rules) assert.ok(nginx.includes(rule), `Missing nginx rule: ${rule}`);
+});
 
 test('Article JSON-LD identifies the page own canonical URL without conflicting head metadata', () => {
   const failures = [];
