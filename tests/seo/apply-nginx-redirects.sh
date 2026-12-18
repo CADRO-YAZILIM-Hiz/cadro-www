@@ -41,7 +41,7 @@ def extend_csp_directive(text, directive, sources):
 text = extend_csp_directive(
   text,
   'script-src',
-  ["https://www.clarity.ms", "https://scripts.clarity.ms"],
+  ["https://cdn.paddle.com", "https://www.clarity.ms", "https://scripts.clarity.ms"],
 )
 text = extend_csp_directive(
   text,
