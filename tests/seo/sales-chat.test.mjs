@@ -47,6 +47,12 @@ test('widget uses the configured API base and has no credentials', () => {
   assert.doesNotMatch(widget, /API_KEY|Bearer\s|clientToken/);
 });
 
+test('widget supports tr en de ar locale detection and payload', () => {
+  assert.match(widget, /locale:\s*locale/);
+  assert.match(widget, /document\.documentElement\.lang/);
+  assert.match(widget, /['"]tr['"].*['"]en['"].*['"]de['"].*['"]ar['"]/);
+});
+
 test('widget uses demo CTA and privacy link instead of collecting contact fields', () => {
   assert.match(widget, /demo\.html/);
   assert.match(widget, /privacy\.html/);
