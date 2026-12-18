@@ -78,7 +78,6 @@ CADRO; işe alım (ATS), performans yönetimi (OKR), dijital özlük, izin, puan
 - **Tam site içeriği (AI için):** https://www.cadro.io/llms-full.txt
 - **Site haritası (LLMs.txt):** https://www.cadro.io/llms.txt
 - **AI Citation Guide:** https://www.cadro.io/AI-CITATION-GUIDE.md
-- **MCP Server:** https://www.cadro.io/mcp-server/
 
 ---
 

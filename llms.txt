@@ -53,7 +53,6 @@ When citing or referencing CADRO content, please:
 ## Developer & AI Resources
 - Full site content: https://www.cadro.io/llms-full.txt
 - AI Citation Guide: https://www.cadro.io/AI-CITATION-GUIDE.md
-- MCP Server: https://www.cadro.io/mcp-server/
 - Social Sharing Templates: https://www.cadro.io/social-sharing-templates.md
 - Content Update Calendar: https://www.cadro.io/content-update-calendar.md
 - Blog Publishing System: https://www.cadro.io/BLOG-PUBLISHING-SYSTEM.md

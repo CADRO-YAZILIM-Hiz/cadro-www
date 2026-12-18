@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
+import { parse } from 'parse5';
 import { extraLegacyRedirects, readLegacyRedirects, readNginxRedirects, serverRulesWithLegacyRedirects, unresolvedLegacyUrls } from './legacy-redirects.mjs';
-import { htmlFiles, root } from './metadata.mjs';
+import { attribute, elements, htmlFiles, root } from './metadata.mjs';
 
 test('Generated GSC block stays unique when maintenance is repeated', () => {
   const current = fs.readFileSync(`${root}/.htaccess`, 'utf8');
@@ -48,6 +49,23 @@ test('Nginx redirects extensionless GSC URLs to their canonical HTML pages', () 
     'rewrite ^/vaka-calismasi-uretim-devi$ /vaka-calismasi-uretim-devi.html permanent;',
   ];
   for (const rule of rules) assert.ok(nginx.includes(rule), `Missing nginx rule: ${rule}`);
+});
+
+test('Nginx redirects the four GSC article aliases to their existing canonical pages', () => {
+  const redirects = readNginxRedirects(root);
+  const sources = [
+    '/makale-bordro-yazilimi-entegrasyon-listesi',
+    '/makale-ik-yazilimi-uygulama-takvimi-90-gun',
+    '/makale-yillik-performans-degerlendirme',
+    '/makale-excel-bordro-sizintilari',
+  ];
+  for (const source of sources) {
+    const target = `${source}.html`;
+    assert.equal(redirects[source], target, source);
+    const doc = parse(fs.readFileSync(`${root}${target}`, 'utf8'));
+    const canonical = elements(doc, node => node.tagName === 'link' && attribute(node, 'rel') === 'canonical')[0];
+    assert.equal(attribute(canonical, 'href'), `https://www.cadro.io${target}`);
+  }
 });
 
 test('Article JSON-LD identifies the page own canonical URL without conflicting head metadata', () => {
