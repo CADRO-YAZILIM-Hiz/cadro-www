@@ -72,6 +72,22 @@ test('demo form sends a stable idempotency key for retry-safe submission', () =>
   assert.match(demoPage, /data\.idempotency_key\s*=\s*idempotencyKey/);
 });
 
+test('all four demo forms preserve attribution and reject honeypot submissions', () => {
+  for (const file of ['demo.html', 'en/demo.html', 'de/demo.html', 'ar/demo.html']) {
+    const html = fs.readFileSync(path.join(root, file), 'utf8');
+    assert.match(html, /name=["']website["']/, `${file}: honeypot field`);
+    assert.match(html, /utm_source/, `${file}: utm_source attribution`);
+    assert.match(html, /utm_medium/, `${file}: utm_medium attribution`);
+    assert.match(html, /utm_campaign/, `${file}: utm_campaign attribution`);
+    assert.match(html, /gclid/, `${file}: gclid attribution`);
+    assert.match(html, /source_page/, `${file}: source page attribution`);
+  }
+  for (const file of ['demo.html', 'en/demo.html', 'de/demo.html', 'ar/demo.html']) {
+    const html = fs.readFileSync(path.join(root, file), 'utf8');
+    assert.match(html, /idempotency_key/, `${file}: idempotency key`);
+  }
+});
+
 test('widget stylesheet defines an accessible mobile dialog', () => {
   assert.match(stylesheet, /sales-chat-dialog/);
   assert.match(stylesheet, /@media\s*\(max-width:\s*640px\)/);
