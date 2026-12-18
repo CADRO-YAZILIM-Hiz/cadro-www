@@ -476,6 +476,9 @@ RewriteRule ^ar/mqal-thyzt-khwaryzmyat-al-twzyf\.html$ /ar/mqal-thyzt-khwaryzmya
   <FilesMatch "\.(md|csv)$">
     Header always set X-Robots-Tag "noindex, nofollow"
   </FilesMatch>
+  <FilesMatch "^llms(?:-full)?\.txt$">
+    Header always set X-Robots-Tag "noindex, nofollow"
+  </FilesMatch>
   <FilesMatch "llms-full\.txt$">
     Header add Link '</llms.txt>; rel="describedby"; type="text/markdown"'
   </FilesMatch>

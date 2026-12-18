@@ -1,6 +1,13 @@
 .sales-chat { position: fixed; z-index: 9997; right: 20px; bottom: 20px; font: 14px/1.45 Manrope, Arial, sans-serif; color: #0f172a; }
-.sales-chat-launcher { border: 0; border-radius: 999px; padding: 13px 18px; background: #0891b2; color: #fff; box-shadow: 0 12px 30px rgba(8,145,178,.3); font: inherit; font-weight: 800; cursor: pointer; }
+.sales-chat-launcher { display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 999px; background: #0891b2; color: #fff; box-shadow: 0 12px 30px rgba(8,145,178,.3); font: inherit; font-size: 0; font-weight: 800; cursor: pointer; transition: width .18s ease, padding .18s ease; }
+.sales-chat-launcher::before { content: '?'; font-size: 22px; line-height: 1; }
+.sales-chat-launcher:focus-visible { outline: 3px solid #67e8f9; outline-offset: 3px; }
+.sales-chat-launcher-text { max-width: 0; overflow: hidden; opacity: 0; white-space: nowrap; transition: max-width .18s ease, opacity .18s ease; }
+.sales-chat-launcher:hover, .sales-chat-launcher:focus-visible, .sales-chat:not(.is-collapsed) .sales-chat-launcher { width: auto; min-width: 48px; height: auto; min-height: 48px; padding: 13px 18px; font-size: 14px; }
+.sales-chat-launcher:hover::before, .sales-chat-launcher:focus-visible::before, .sales-chat:not(.is-collapsed) .sales-chat-launcher::before { content: ''; }
+.sales-chat-launcher:hover .sales-chat-launcher-text, .sales-chat-launcher:focus-visible .sales-chat-launcher-text, .sales-chat:not(.is-collapsed) .sales-chat-launcher-text { max-width: 140px; opacity: 1; }
 .sales-chat-dialog { position: absolute; right: 0; bottom: 58px; display: flex; flex-direction: column; width: min(370px, calc(100vw - 32px)); max-height: min(620px, calc(100vh - 100px)); overflow: hidden; background: #fff; border: 1px solid #cbd5e1; border-radius: 18px; box-shadow: 0 22px 60px rgba(15,23,42,.2); }
+.sales-chat-dialog[hidden] { display: none; }
 .sales-chat-header { display: flex; justify-content: space-between; gap: 12px; padding: 16px; background: #0f172a; color: #fff; }
 .sales-chat-header strong, .sales-chat-header span { display: block; }
 .sales-chat-header span { margin-top: 3px; color: #cbd5e1; font-size: 12px; }

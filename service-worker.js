@@ -1,4 +1,4 @@
-const CACHE = 'cadro-v4';
+const CACHE = 'cadro-v5';
 const STATIC_ASSETS = [
   '/styles.min.css',
   '/app.min.js',

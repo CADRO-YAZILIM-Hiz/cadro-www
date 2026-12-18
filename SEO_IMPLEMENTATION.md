@@ -15,6 +15,7 @@
 ## Koruma ve kapsam
 - Başlangıçta değişmiş olan `bordro-yazilimi.html`, `ik-yazilimi.html`, `pdks.html`, `puantaj-ve-vardiya-yazilimi.html`, `site-config.min.js`, `sitemap.xml` korunur.
 - Test bağımlılıkları `tests/seo/` altında tutulur; sitenin runtime bağımlılığı değildir.
+- GSC URL listesini canlı kontrol etmek için `node tests/seo/audit-gsc-urls.mjs <urls.txt> <rapor.json>` çalıştırılabilir. Girdi her satırda bir CADRO HTTPS URL'si olmalıdır. Rapor HTTP yönlendirmelerini, robots başlığını, HTML metadata ve canlı sitemap eşleşmesini gösterir; Google dizin durumunu, robots.txt erişimini veya içerik kalitesini doğrulamaz.
 - Commit/push veya canlı sunucu değişikliği bu ilk yerel düzeltme turunun parçası değildir.
 - Yerel test başarısı, canlı yayın veya Google'ın yeniden işlemesi anlamına gelmez.
 

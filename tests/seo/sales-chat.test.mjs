@@ -47,6 +47,12 @@ test('widget uses the configured API base and has no credentials', () => {
   assert.doesNotMatch(widget, /API_KEY|Bearer\s|clientToken/);
 });
 
+test('widget supports tr en de ar locale detection and payload', () => {
+  assert.match(widget, /locale:\s*locale/);
+  assert.match(widget, /document\.documentElement\.lang/);
+  assert.match(widget, /['"]tr['"].*['"]en['"].*['"]de['"].*['"]ar['"]/);
+});
+
 test('widget uses demo CTA and privacy link instead of collecting contact fields', () => {
   assert.match(widget, /demo\.html/);
   assert.match(widget, /privacy\.html/);
@@ -69,6 +75,16 @@ test('demo form sends a stable idempotency key for retry-safe submission', () =>
 test('widget stylesheet defines an accessible mobile dialog', () => {
   assert.match(stylesheet, /sales-chat-dialog/);
   assert.match(stylesheet, /@media\s*\(max-width:\s*640px\)/);
+});
+
+test('idle chat collapses to a compact launcher and resets its timer on activity', () => {
+  assert.match(widget, /root\.className = 'sales-chat is-collapsed'/);
+  assert.match(widget, /function scheduleIdleCollapse\(\)/);
+  assert.match(widget, /closeChat\(dialog\.contains\(document\.activeElement\)\)/);
+  assert.match(widget, /root\.addEventListener\('pointerdown', scheduleIdleCollapse\)/);
+  assert.match(widget, /root\.addEventListener\('input', scheduleIdleCollapse\)/);
+  assert.match(stylesheet, /\.sales-chat-launcher::before/);
+  assert.match(stylesheet, /\.sales-chat-dialog\[hidden\]\s*\{\s*display:\s*none/);
 });
 
 test('service worker caches widget assets but never chat POST responses', () => {
