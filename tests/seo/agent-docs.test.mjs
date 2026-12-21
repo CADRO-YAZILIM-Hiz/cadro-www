@@ -6,8 +6,14 @@ import test from 'node:test';
 const root = path.resolve(new URL('../..', import.meta.url).pathname.replace(/^\/[A-Z]:/, match => match.slice(1)));
 const nginx = fs.readFileSync(path.join(root, 'nginx-rewrites.conf'), 'utf8');
 const apache = fs.readFileSync(path.join(root, '.htaccess'), 'utf8');
-const indexHtml = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const robots = fs.readFileSync(path.join(root, 'robots.txt'), 'utf8');
+const organizationId = 'https://www.cadro.io/#organization';
+
+function jsonLdNodes(file) {
+  const html = fs.readFileSync(path.join(root, file), 'utf8');
+  return [...html.matchAll(/<script\s+type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
+    .map(([, json]) => JSON.parse(json));
+}
 
 test('llms text endpoints are excluded from search indexes in both server configurations', () => {
   assert.match(nginx, /location ~\* \^\/llms\(\?:-full\)\?\\\.txt\$ \{\s*add_header X-Robots-Tag "noindex, nofollow" always;/);
@@ -32,8 +38,7 @@ test('robots.txt publishes the owner-approved AI search and training policy', ()
 });
 
 test('homepage Organization schema includes owner-confirmed telephone and locality', () => {
-  const organization = [...indexHtml.matchAll(/<script\s+type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
-    .map(([, json]) => JSON.parse(json))
+  const organization = jsonLdNodes('index.html')
     .find(node => node['@type'] === 'Organization');
 
   assert.ok(organization);
@@ -43,4 +48,21 @@ test('homepage Organization schema includes owner-confirmed telephone and locali
     addressLocality: 'Ankara',
     addressCountry: 'TR'
   });
+});
+
+test('localized homepages and about pages identify the same Organization entity', () => {
+  for (const locale of ['', 'en/', 'de/', 'ar/']) {
+    const homepage = jsonLdNodes(`${locale}index.html`)
+      .find(node => node['@type'] === 'Organization');
+    const aboutPage = jsonLdNodes(`${locale}about.html`)
+      .find(node => node['@type'] === 'AboutPage');
+
+    assert.ok(homepage, `${locale || 'tr/'} homepage Organization schema is missing`);
+    assert.ok(aboutPage?.about, `${locale || 'tr/'} AboutPage Organization schema is missing`);
+
+    for (const organization of [homepage, aboutPage.about]) {
+      assert.equal(organization['@id'], organizationId);
+      assert.equal(organization.url, 'https://www.cadro.io/');
+    }
+  }
 });
