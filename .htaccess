@@ -3,6 +3,10 @@
 RewriteEngine On
 RewriteBase /
 
+# Serve the Markdown homepage when an agent explicitly requests it.
+RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+RewriteRule ^$ /md/index.md [END]
+
 # HSTS: browsers must use HTTPS after a successful secure response.
 # Keep preload out until every subdomain is confirmed to serve HTTPS.
 <IfModule mod_headers.c>
@@ -470,7 +474,10 @@ RewriteRule ^ar/mqal-thyzt-khwaryzmyat-al-twzyf\.html$ /ar/mqal-thyzt-khwaryzmya
 # Let AI crawlers (Bing Copilot, ChatGPT, Claude, Perplexity) auto-discover llms.txt
 <IfModule mod_headers.c>
   <FilesMatch "\.(html|md|txt)$">
-    Header add Link '</llms.txt>; rel="describedby"; type="text/markdown"'
+    Header always set Link '</llms.txt>; rel="describedby"; type="text/markdown"'
+  </FilesMatch>
+  <FilesMatch "^(index\.html|index\.md)$">
+    Header always merge Vary "Accept"
   </FilesMatch>
   # Markdown ve şablon CSV kaynakları AI/indirme içindir; web arama sonucu değildir.
   <FilesMatch "\.(md|csv)$">
@@ -478,9 +485,6 @@ RewriteRule ^ar/mqal-thyzt-khwaryzmyat-al-twzyf\.html$ /ar/mqal-thyzt-khwaryzmya
   </FilesMatch>
   <FilesMatch "^llms(?:-full)?\.txt$">
     Header always set X-Robots-Tag "noindex, nofollow"
-  </FilesMatch>
-  <FilesMatch "llms-full\.txt$">
-    Header add Link '</llms.txt>; rel="describedby"; type="text/markdown"'
   </FilesMatch>
 </IfModule>
 

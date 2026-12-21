@@ -13,6 +13,7 @@ Sitemap: https://www.cadro.io/sitemap.xml
 Sitemap: https://www.cadro.io/blog-sitemap.xml
 Sitemap: https://www.cadro.io/video-sitemap.xml
 Sitemap: https://www.cadro.io/ai-sitemap.xml
+Content-Signal: search=yes, ai-train=yes
 # AI search & training crawlers
 User-agent: GPTBot
 Allow: /
@@ -66,6 +67,3 @@ Allow: /
 
 User-agent: Bingbot
 Allow: /
-
-Sitemap: https://www.cadro.io/sitemap.xml
-Sitemap: https://www.cadro.io/video-sitemap.xml
