@@ -2,7 +2,7 @@
 
 **Değerlendirme tarihi:** 21 Aralık 2026
 **Kapsam:** `D:\dev\cadro-www` statik site kaynakları ve `https://www.cadro.io` üzerinde salt-okunur canlı kontroller
-**Değişiklik durumu:** Bu değerlendirmede site kodu değiştirilmedi ve yayın yapılmadı.
+**Canlı bulguların zamanı:** İlk uygulama ve deploy öncesi salt-okunur inceleme. Sonraki kod değişiklikleri ve canlı doğrulama aşağıda kaydedilmiştir.
 
 ## Önemli ölçüm notu
 
@@ -36,8 +36,11 @@ Kullanıcı, Hostinger eklentisinin API token ile bağlı olduğunu doğruladı.
 - `robots.txt` içindeki yinelenen sitemap satırları kaldırıldı. Sahip onayıyla `Content-Signal: search=yes, ai-train=yes` eklendi.
 - Ana sayfa Organization JSON-LD'sine sahip tarafından verilen telefon ve şehir seviyesi Ankara adresi eklendi. Sokak adresi uydurulmadı; ek `sameAs` profili ve MCP/WebMCP eylemi olmadığı için eklenmedi.
 - Ana sayfa için Nginx ve Apache yapılandırmalarına Markdown `Accept` pazarlığı, `Vary: Accept` ve `Link` keşif başlığı eklendi. Canlı sunucunun Nginx olduğu doğrulandı; yerel ortamda Nginx doğrulayıcısı yok, bu nedenle bu kurallar deploy sonrası canlıda doğrulanmalı.
-- Content-Signal, Organization verisi, Markdown pazarlığı ve Link başlığı için regresyon testleri eklendi. SEO test paketi 106 testte 102 başarılı, 4 atlandı, 0 başarısız; canlı siteye deploy yapılmadı ve canlı `llms.txt` yayındaki eski sürümde kalır.
+- Content-Signal, Organization verisi, Markdown pazarlığı ve Link başlığı için regresyon testleri eklendi. SEO test paketi 106 testte 102 başarılı, 4 atlandı, 0 başarısız.
 - Güvenlik/şifreleme/ROI iddiaları için sahip “verdim” yanıtını verdi; ancak kanıtın dosya veya URL konumu belirtilmedi. `AI_CLAIM_REGISTRY.md` halen bazı iddiaları kanıtsız/kaldırılacak olarak gösterdiğinden, kaynak bulunana kadar bu iddialar değiştirilmedi.
+- Commit `c787aa07` `main` branch'ine push edildi; production deploy ve SEO quality GitHub Actions başarılı tamamlandı.
+- Deploy sonrası canlı doğrulama: ana sayfa ve `robots.txt`/`llms.txt` `200`; Content-Signal yayında, dört eski kırık llms kaynağı kaldırılmış, Organization telefonu ve Ankara adresi doğru, Markdown `Accept` isteği `200 text/markdown`, `Link` ve `Vary: Accept` başlıkları mevcut.
+- Hostinger Agent Readiness API `scans_get` çağrısı deploy sonrasında da `401 Unauthenticated` döndürdü; resmi tarama puanı hâlâ alınamadı. Yerel ortamda Nginx binary yoktu; canlı deploy workflow'undaki `nginx -t`, reload ve health check başarılı geçti.
 
 ## İddia kanıtı için yayın öncesi kontrol
 
