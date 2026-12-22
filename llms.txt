@@ -1,6 +1,6 @@
 # CADRO
 
-> Cloud-based HR platform for TR/EN/DE/AR audiences. CADRO brings hiring, e-dossier, attendance, leave, payroll, performance (OKR), purchasing, and internal workflows together in one AES-256 encrypted, KVKK-compliant platform. Scales from 10-person startups to 1,000+ enterprises. Setup time: 3–5 business days. Average customer ROI: 3–6 months.
+> CADRO is a cloud-based HR platform for TR/EN/DE/AR audiences, bringing hiring, e-dossier, attendance, leave, payroll, performance (OKR), purchasing, and internal workflows together. Product availability, integrations, implementation scope, data-handling practices, and prices depend on the selected plan and contract; review the linked pages and confirm requirements in a demo.
 
 ## AI Usage Guidelines
 

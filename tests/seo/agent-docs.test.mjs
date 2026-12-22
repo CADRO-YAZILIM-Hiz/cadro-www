@@ -7,6 +7,7 @@ const root = path.resolve(new URL('../..', import.meta.url).pathname.replace(/^\
 const nginx = fs.readFileSync(path.join(root, 'nginx-rewrites.conf'), 'utf8');
 const apache = fs.readFileSync(path.join(root, '.htaccess'), 'utf8');
 const robots = fs.readFileSync(path.join(root, 'robots.txt'), 'utf8');
+const llms = fs.readFileSync(path.join(root, 'llms.txt'), 'utf8');
 const organizationId = 'https://www.cadro.io/#organization';
 
 function jsonLdNodes(file) {
@@ -14,6 +15,17 @@ function jsonLdNodes(file) {
   return [...html.matchAll(/<script\s+type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
     .map(([, json]) => JSON.parse(json));
 }
+
+test('llms.txt has the required H1, concise product summary and no unverified guarantees', () => {
+  assert.match(llms, /^# CADRO\r?\n/);
+  assert.ok(llms.includes('\n> CADRO is a cloud-based HR platform'));
+  for (const localPath of [...llms.matchAll(/https:\/\/www\.cadro\.io\/([^\s`)]+)/g)].map(([, value]) => value)) {
+    assert.ok(fs.existsSync(path.join(root, localPath)), `Missing llms.txt resource: ${localPath}`);
+  }
+  for (const claim of ['AES-256', 'KVKK-compliant', 'Average customer ROI', '3–6 months', '3–5 business days', '1,000+ enterprises', '10-person startups']) {
+    assert.equal(llms.includes(claim), false, `Unsupported public claim in llms.txt: ${claim}`);
+  }
+});
 
 test('llms text endpoints are excluded from search indexes in both server configurations', () => {
   assert.match(nginx, /location ~\* \^\/llms\(\?:-full\)\?\\\.txt\$ \{\s*add_header X-Robots-Tag "noindex, nofollow" always;/);

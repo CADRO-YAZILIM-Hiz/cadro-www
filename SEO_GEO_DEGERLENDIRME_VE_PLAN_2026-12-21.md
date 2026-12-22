@@ -38,6 +38,12 @@ Kullanıcı, Hostinger eklentisinin API token ile bağlı olduğunu doğruladı.
 - Ana sayfa için Nginx ve Apache yapılandırmalarına Markdown `Accept` pazarlığı, `Vary: Accept` ve `Link` keşif başlığı eklendi. Canlı sunucunun Nginx olduğu doğrulandı; yerel ortamda Nginx doğrulayıcısı yok, bu nedenle bu kurallar deploy sonrası canlıda doğrulanmalı.
 - Content-Signal, Organization verisi, Markdown pazarlığı ve Link başlığı için regresyon testleri eklendi. SEO test paketi 106 testte 102 başarılı, 4 atlandı, 0 başarısız.
 - Güvenlik/şifreleme/ROI iddiaları için sahip “verdim” yanıtını verdi; ancak kanıtın dosya veya URL konumu belirtilmedi. `AI_CLAIM_REGISTRY.md` halen bazı iddiaları kanıtsız/kaldırılacak olarak gösterdiğinden, kaynak bulunana kadar bu iddialar değiştirilmedi.
+
+### GSC/LLM denetim güncellemesi — 22 Aralık 2026 (yerel)
+
+- `llms.txt` zorunlu `# CADRO` H1 başlığıyla canlıda `200 text/plain` döndürmektedir. Dosyadaki CADRO kaynakları canlıda `200`; LinkedIn otomatik isteğe `403` dönmüştür ve bu nedenle kırık bağlantı olarak sayılmamıştır.
+- Özet satırındaki kanıtlanmamış AES-256, kesin KVKK uyumluluğu, çalışan sayısı/ölçek, kurulum süresi ve ortalama ROI vaatleri yerine mevcut ürün kapsamının plan/sözleşme ve demo ile doğrulanması gerektiğini belirten bir özet yazıldı. Kanıt eklenmeden iddialar geri getirilmeyecek; kayıt defteri ve sahip onayı gerekecektir.
+- Bu değişiklik ve ilgili regresyon testi bu paketin çalışma dalındadır; canlı sayfanın eski özetini yukarıdaki kontrol bu turun ilk durumudur.
 - Commit `c787aa07` `main` branch'ine push edildi; production deploy ve SEO quality GitHub Actions başarılı tamamlandı.
 - Deploy sonrası canlı doğrulama: ana sayfa ve `robots.txt`/`llms.txt` `200`; Content-Signal yayında, dört eski kırık llms kaynağı kaldırılmış, Organization telefonu ve Ankara adresi doğru, Markdown `Accept` isteği `200 text/markdown`, `Link` ve `Vary: Accept` başlıkları mevcut.
 - Hostinger Agent Readiness API `scans_get` çağrısı deploy sonrasında da `401 Unauthenticated` döndürdü; resmi tarama puanı hâlâ alınamadı. Yerel ortamda Nginx binary yoktu; canlı deploy workflow'undaki `nginx -t`, reload ve health check başarılı geçti.

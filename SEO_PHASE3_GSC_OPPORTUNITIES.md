@@ -97,7 +97,24 @@ Bir aday paketinin yayına alınması için:
 
 ## Mevcut durum
 
-- Taze `gsc-export.csv` bulunamadı.
-- Tarihsel snapshot dışında sorgu, URL, CTR veya pozisyon değeri kullanılabilir durumda değil.
-- Bu nedenle Faz 9 uygulama değişikliği beklemede.
-- GSC export geldiğinde önce yalnızca aday listesi üretilecek; değişiklikten önce ayrıca onaylı baseline kaydı oluşturulacak.
+### İK yazılımı için ölçüm başlangıcı — 22 Aralık 2026
+
+Kullanıcı tarafından sağlanan filtreli GSC dışa aktarımı incelendi: `cadro.io-Performance-on-Search-2026-12-21 (2)`. Filtreler: **Web arama**, **son 6 ay**, **Türkiye**, **ik yazılımı**. Günlük `Grafik.csv` satırları ilk olarak 20 Haziran ve son olarak 19 Aralık 2026 tarihini içeriyor; günlük toplamlar (243 gösterim, 1 tıklama) diğer dışa aktarım satırlarıyla karşılaştırıldığında doğrulanmıştır.
+
+| Ölçüm | Değer |
+|---|---:|
+| Sorgu (`ik yazılımı`) | 243 gösterim, 1 tıklama, %0,41 TO, 35,81 pozisyon |
+| Hedef URL `ik-yazilimi.html` | 235 gösterim, 1 tıklama, %0,43 TO, 36,09 pozisyon |
+| Sektörel yazı `makale-sektorel-ik-yazilimi-uretim.html` | 8 gösterim, 0 tıklama, %0 TO, 27,5 pozisyon |
+| Masaüstü | 208 gösterim, 1 tıklama, %0,48 TO, 37,19 pozisyon |
+| Mobil | 35 gösterim, 0 tıklama, %0 TO, 27,57 pozisyon |
+
+Başlangıç kararı: Türkiye'deki bu ticari sorgunun hedefi genel ürün sayfasıdır. Tek tıklama ve küçük mobil örneklemi güçlü dilim sonucu veya deney kanıtı değildir. Bu sorgu için ilk paket, 4–10 pozisyona göre değil; mevcut 36 civarı ortalama sıra için arama niyeti, gerçek ürün kanıtı ve dahili bağlantı geliştirmesidir. Bu başlangıç değerleri, değişiklik öncesi tablonun yerini alır. Title, canonical, URL ve hreflang değiştirilmemiştir. TR/EN/DE/AR aynı anda yeni metadata paketi yayınlanmadı; bu tur sadece TR içerik geliştirmesi ve ilişkili TR bağlantılarıdır.
+
+Uygulama kapsamı: ana ürün sayfasına gerçek modüller ve seçim adımına bağlı doğrulama kontrol listesi, izin/özlük sayfasına ürün–Excel niyet ayrımı, ilgili iki makaleden geri bağlantı. Yeni fiyat, müşteri sonucu, sektörel rekabet veya entegrasyon garantisi eklenmemiştir. Sonraki ölçüm için hedef: 22 Aralık 2026'dan itibaren 28 gün ve daha anlamlı bir 90 günlük karşılaştırma. Bu çalışma sıra veya tıklama artışı vaadi içermez.
+
+### Önceki veri sınırı
+
+- Önceki incelemede taze `gsc-export.csv` bulunamamıştı; sadece tarihsel snapshot vardı.
+- Diğer sorgular ve sayfalar için yukarıdaki filtreli dışa aktarım genellenmemelidir.
+- GSC bilgileri doğrulanmadan bu sorgu için "hiç görünmez" ifadesi kullanılmamalıdır.
