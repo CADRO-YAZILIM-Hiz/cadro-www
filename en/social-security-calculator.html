@@ -169,7 +169,7 @@
       </div>
       <div class="faq-card">
         <h3>SGK primine esas kazancın üst sınırı nedir?</h3>
-        <p>2026 SGK prim tavanı, 33.030 TL brüt asgari ücretin 7,5 katı olan 247.725 TL'dir. Bu sınırın üzerindeki ücret bölümü için SGK primi hesaplanmaz.</p>
+        <p>2027 SGK prim tavanı, 42.966 TL brüt asgari ücretin 9 katı olan 386.694 TL'dir. Bu sınırın üzerindeki ücret bölümü için SGK primi hesaplanmaz.</p>
       </div>
     </div>
   </section>
@@ -217,7 +217,7 @@ const SGK_RATES = {
   worker: { sigurta: 0.09, gss: 0.05, issizlik: 0.01 },
   employer: { sigurta: 0.11, gss: 0.075, issizlik: 0.02 }
 };
-const SGK_TAVAN_2026 = 247725; // 33030 × 7.5
+const SGK_TAVAN = 386694; // 2027: 42.966 TL brüt asgari ücret × 9 (5510 s. Kanun m. 82)
 
 function formatTL(n) {
   return n.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' TL';
@@ -240,8 +240,8 @@ function calculateSGK() {
   }
 
   // Tavan kontrolü
-  const primBaz = brut > SGK_TAVAN_2026 ? SGK_TAVAN_2026 : brut;
-  const tavanUygulandı = brut > SGK_TAVAN_2026;
+  const primBaz = brut > SGK_TAVAN ? SGK_TAVAN : brut;
+  const tavanUygulandı = brut > SGK_TAVAN;
 
   // İşçi primleri
   const workerSigurta = primBaz * SGK_RATES.worker.sigurta;
@@ -261,7 +261,7 @@ function calculateSGK() {
 
   let html = '';
   if (tavanUygulandı) {
-    html += `<div style="background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.3);border-radius:8px;padding:10px 14px;font-size:0.83rem;margin-bottom:12px;color:#f59e0b;">Girilen Gross Salary SGK tavan ücretini (${formatTL(SGK_TAVAN_2026)}) aştığından prim hesabı tavan üzerinden yapılmıştır.</div>`;
+    html += `<div style="background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.3);border-radius:8px;padding:10px 14px;font-size:0.83rem;margin-bottom:12px;color:#f59e0b;">Girilen Gross Salary SGK tavan ücretini (${formatTL(SGK_TAVAN)}) aştığından prim hesabı tavan üzerinden yapılmıştır.</div>`;
   }
   html += `<div class="calc-result-section">İşçi SGK Primleri (toplam %15)</div>`;
   html += `<div class="calc-result-row"><span class="calc-result-label">Uzun Vadeli Sigorta (%9)</span><span class="calc-result-value">${formatTL(workerSigurta)}</span></div>`;
