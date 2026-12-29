@@ -41,7 +41,7 @@
 
 ## Araçlar ve Hesaplayıcılar
 
-- [Asgari Ücret Hesaplama](https://www.cadro.io/asgari-ucret-hesaplama.html): 2026 asgari ücret net/brüt hesaplama
+- [Asgari Ücret Hesaplama](https://www.cadro.io/asgari-ucret-hesaplama.html): 2027 asgari ücret net/brüt hesaplama
 - [Bordro Maliyet Hesaplama](https://www.cadro.io/bordro-maliyet-hesaplama.html): Çalışan başına bordro maliyet analizi
 - [Kıdem Tazminatı Hesaplama](https://www.cadro.io/kidem-tazminati-hesaplama.html): Kıdem tazminatı hesaplama aracı
 - [SGK Prim Hesaplama](https://www.cadro.io/sgk-prim-hesaplama.html): SGK işveren primi hesaplama
@@ -611,7 +611,7 @@ node create-publication-schedule.js
 
 # 2026 Asgari Ücret Hesaplama | Net Tutar ve İşveren Maliyeti
 
-> 2026 asgari ücret net kaç TL? Güncel asgari ücret tutarını, işveren maliyetini ve SGK primlerini ücretsiz hesaplayın. Her yıl güncellenen resmi asgari ücret hesaplama aracı.
+> 2027 asgari ücret net kaç TL? Güncel asgari ücret tutarını, işveren maliyetini ve SGK primlerini ücretsiz hesaplayın. Her yıl güncellenen resmi asgari ücret hesaplama aracı.
 
 _Source: [cadro.io](https://www.cadro.io/asgari-ucret-hesaplama.html)_
 
@@ -4360,7 +4360,7 @@ _Source: [cadro.io](https://www.cadro.io/makale-ik-yazilimi-karsilastirma-2026.h
  Bu özelliklerin tamamı CADRO'da standart olarak sunulmaktadır. Bazı platformlarda ise ek modül veya danışmanlık paketi gerekebilir.
 
  ### 3. Bordro Otomasyonu — Hata Payı Sıfır Olmalı
- 2026 asgari ücret (brüt 26.005,50 TL), değişen SGK prim tavanı (195.041,25 TL) ve yeni gelir vergisi dilimleri bordro hesaplamalarını karmaşık hale getirmektedir. Otomatik güncelleme altyapısı olmayan sistemlerde her yasal değişiklik manuel müdahale gerektirir ve hata riskini artırır.
+ 2026 asgari ücret (brüt 33.030,00 TL), değişen SGK prim tavanı (297.270 TL) ve yeni gelir vergisi dilimleri bordro hesaplamalarını karmaşık hale getirmektedir. Otomatik güncelleme altyapısı olmayan sistemlerde her yasal değişiklik manuel müdahale gerektirir ve hata riskini artırır.
 
  ### 4. PDKS / Devam Takibi
  Vardiyalı çalışma, uzaktan çalışma ve karma modeller için esnek devam kuralı tanımlayabilme kritiktir. Parmak izi / QR / mobil giriş seçeneklerinin tümünü destekleyen yerli platformlar çok daha pratik bir kurulum deneyimi sunar.

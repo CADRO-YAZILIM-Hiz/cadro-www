@@ -171,7 +171,7 @@
       </div>
       <div class="faq-card">
         <h3>ما الحد الأعلى للأجر الخاضع لاشتراك SGK؟</h3>
-        <p>لعام 2026، سقف اشتراك SGK يساوي 7.5 ضعف الحد الأدنى الإجمالي (حوالي 195,041 TL). ما فوق هذا الحد لا يدخل في حساب الاشتراك.</p>
+        <p>لعام 2027، سقف اشتراك SGK يساوي 9 أضعاف الحد الأدنى الإجمالي للأجور (42,966 TL × 9 = 386,694 TL). ما فوق هذا الحد لا يدخل في حساب الاشتراك.</p>
       </div>
     </div>
   </section>
@@ -219,7 +219,7 @@ const SGK_RATES = {
   worker: { sigurta: 0.09, gss: 0.05, issizlik: 0.01 },
   employer: { sigurta: 0.11, gss: 0.075, issizlik: 0.02 }
 };
-const SGK_TAVAN_2026 = 247725; // 33030 × 7.5
+const SGK_TAVAN = 386694; // 2027: 42.966 TL brüt asgari ücret × 9 (5510 s. Kanun m. 82)
 
 function formatTL(n) {
   return n.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' TL';
@@ -242,8 +242,8 @@ function calculateSGK() {
   }
 
   // Tavan kontrolü
-  const primBaz = brut > SGK_TAVAN_2026 ? SGK_TAVAN_2026 : brut;
-  const tavanUygulandı = brut > SGK_TAVAN_2026;
+  const primBaz = brut > SGK_TAVAN ? SGK_TAVAN : brut;
+  const tavanUygulandı = brut > SGK_TAVAN;
 
   // İşçi primleri
   const workerSigurta = primBaz * SGK_RATES.worker.sigurta;
@@ -263,7 +263,7 @@ function calculateSGK() {
 
   let html = '';
   if (tavanUygulandı) {
-    html += `<div style="background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.3);border-radius:8px;padding:10px 14px;font-size:0.83rem;margin-bottom:12px;color:#f59e0b;">نظرًا لأن الراتب المُدخل تجاوز سقف SGK (${formatTL(SGK_TAVAN_2026)})، تم الحساب على أساس السقف.</div>`;
+    html += `<div style="background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.3);border-radius:8px;padding:10px 14px;font-size:0.83rem;margin-bottom:12px;color:#f59e0b;">نظرًا لأن الراتب المُدخل تجاوز سقف SGK (${formatTL(SGK_TAVAN)})، تم الحساب على أساس السقف.</div>`;
   }
   html += `<div class="calc-result-section">اشتراكات SGK للموظف (الإجمالي %15)</div>`;
   html += `<div class="calc-result-row"><span class="calc-result-label">تأمين طويل الأجل (%9)</span><span class="calc-result-value">${formatTL(workerSigurta)}</span></div>`;

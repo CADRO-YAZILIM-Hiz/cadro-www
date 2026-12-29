@@ -1,15 +1,25 @@
-# 2026 Asgari Ücret Hesaplama Aracı | Net Tutar ve İşveren Maliyeti
+# 2027 Asgari Ücret Hesaplama Aracı | Net Tutar ve İşveren Maliyeti
 
-> 2026 yılı güncel asgari ücret net/brüt hesaplama aracı. SGK kesintileri, gelir vergisi istisnası ve damga vergisi muafiyeti dahil detaylı hesaplama.
+> 2027 yılı güncel asgari ücret net/brüt hesaplama aracı. SGK kesintileri, gelir vergisi istisnası ve damga vergisi muafiyeti dahil detaylı hesaplama.
 
 **Canonical URL:** https://www.cadro.io/asgari-ucret-hesaplama.html
-**Language:** tr | **Last updated:** 2026-09
+**Language:** tr | **Last updated:** 2026-12-29
 
 ---
 
-## 2026 Asgari Ücret Bilgileri
+## 2027 Asgari Ücret Bilgileri
 
-Bu sayfa, Türkiye'de 2026 yılı için geçerli asgari ücret tutarı üzerinden net maaş, işveren maliyeti ve yasal kesintileri hesaplamanızı sağlayan interaktif bir araçtır.
+Bu sayfa, Türkiye'de 2027 yılı için geçerli asgari ücret tutarı üzerinden net maaş, işveren maliyeti ve yasal kesintileri hesaplamanızı sağlayan interaktif bir araçtır.
+
+ÇSGB'nin resmî tablosuna göre 1 Ocak–31 Aralık 2027 döneminde:
+
+- Brüt asgari ücret: 42.966,00 TL (günlük 1.432,20 TL)
+- SGK işçi payı (%14): 6.015,24 TL; işsizlik sigortası işçi payı (%1): 429,66 TL
+- Net asgari ücret: 36.521,10 TL
+- İşveren toplam maliyeti: 51.022,13 TL (imalat, 5 puan indirim), 52.311,11 TL (diğer sektörler, 2 puan indirim), 53.170,43 TL (indirimsiz)
+- SGK prime esas kazanç tavanı: 386.694,00 TL (asgari ücretin 9 katı)
+
+Kaynak: Asgari Ücret Tespit Komisyonunun 2026/1 sayılı kararı (25.12.2026 tarihli ve 33471 sayılı Resmî Gazete) ve [ÇSGB asgari ücret sayfası](https://www.csgb.gov.tr/poco-pages/asgari-ucret/).
 
 ---
 
@@ -22,7 +32,7 @@ Bu sayfa, Türkiye'de 2026 yılı için geçerli asgari ücret tutarı üzerinde
 - Damga vergisi (asgari ücret kadar kısmı muaf)
 
 ### İşveren Maliyetine Dahil Kalemler
-- SGK işveren primi (%20.5, %5 teşvik düşülebilir)
+- SGK işveren primi (%21,75; şartları sağlayan işverenlerde imalatta 5, diğer sektörlerde 2 puan indirim)
 - İşsizlik sigortası işveren payı (%2)
 - Brüt asgari ücret
 
