@@ -22,7 +22,7 @@ function collectHtml(directory) {
 collectHtml(root);
 
 test('every public HTML page loads the shared consent loader', () => {
-  assert.equal(htmlFiles.length, 650);
+  assert.equal(htmlFiles.length, 658);
   for (const file of htmlFiles) {
     const html = fs.readFileSync(file, 'utf8');
     assert.match(html, /consent\.js/, file);
