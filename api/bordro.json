@@ -1,0 +1,34 @@
+{
+  "version": "2027.1",
+  "updated": "2027-01-01",
+  "source": "Resmi Gazete, SGK, Gelir Idaresi Baskanligi",
+  "disclaimer": "Bu veriler bilgilendirme amaçlıdır. Kesin hesaplama için mali müşavire danışın.",
+  "parameters": {
+    "asgari_ucret": {
+      "brut": 42966.00,
+      "net": 36521.10,
+      "gecerlilik": "01.01.2027 - 31.12.2027"
+    },
+    "sgk_tavan": { "aylik": 322245.00, "gecerlilik": "01.01.2027 - 31.12.2027" },
+    "sgk_taban": { "aylik": 42966.00, "gecerlilik": "01.01.2027 - 31.12.2027" },
+    "kidem_tazminati_tavani": {
+      "2026_h2": 73729.87, "2026_h1": 64948.77, "2025_h2": 53919.68
+    },
+    "vergi_dilimleri_2027": [
+      {"sinir": 158000, "oran": 0.15},
+      {"sinir": 330000, "oran": 0.20},
+      {"sinir": 800000, "oran": 0.27},
+      {"sinir": 4200000, "oran": 0.35},
+      {"sinir": 999999999, "oran": 0.40}
+    ],
+    "damga_vergisi": 0.00759,
+    "yemek_istisnasi_gunluk": 110.00,
+    "yillik_izin": { "1_5_yil": 14, "6_14_yil": 20, "15_yil_ustu": 26 },
+    "fazla_mesai": { "haftalik_normal": 45, "carpan": 1.5, "yillik_sinir": 270 },
+    "ihbar_sureleri": { "0_6_ay": 2, "6_18_ay": 4, "18_36_ay": 6, "36_ay_ustu": 8 },
+    "dogum_izni": { "oncesi": "8 hafta", "sonrasi": "8 hafta" },
+    "babalik_izni": "5 gun",
+    "evlilik_izni": "3 gun",
+    "olum_izni": "3 gun"
+  }
+}
