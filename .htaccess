@@ -3,6 +3,11 @@
 RewriteEngine On
 RewriteBase /
 
+# Serve JSON API files with correct MIME type
+<IfModule mod_mime.c>
+  AddType application/json .json
+</IfModule>
+
 # Serve the Markdown homepage when an agent explicitly requests it.
 RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
 RewriteRule ^$ /md/index.md [END]
